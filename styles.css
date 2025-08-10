@@ -1,0 +1,105 @@
+/* NorCal Region Hub — internal design language
+   - Light-first, calm neutrals, subtle depth
+   - Dark mode available via Appearance toggle (prefers-color-scheme respected)
+   - Spacious layout, large targets, strong focus states */
+:root{
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-2: #0ea5e9;
+  --ok: #16a34a;
+  --ring: rgba(37,99,235,.35);
+  --shadow: 0 10px 30px rgba(2,6,23,.06), 0 6px 12px rgba(2,6,23,.03);
+}
+/* Dark scheme variables */
+:root.dark{
+  --bg:#0f1115;
+  --surface:#171923;
+  --text:#e6e8ef;
+  --muted:#a8adbd;
+  --border:#2a2f3a;
+  --accent:#7aa2f7;
+  --accent-2:#2dd4bf;
+  --ok:#22c55e;
+  --ring: rgba(122,162,247,.4);
+  --shadow: 0 12px 28px rgba(0,0,0,.35), 0 4px 12px rgba(0,0,0,.25);
+}
+
+/* Respect system preference on first load */
+@media (prefers-color-scheme: dark){
+  :root:not(.light){ color-scheme: dark; }
+}
+@media (prefers-color-scheme: light){
+  :root:not(.dark){ color-scheme: light; }
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.9rem 1rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:color-mix(in oklab, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); z-index:10;
+}
+.brand{display:flex;align-items:center;gap:.85rem}
+.logo{width:40px;height:40px}
+.titles h1{margin:0;font-size:1.25rem;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:.92rem}
+.actions{display:flex;gap:.6rem;align-items:center}
+.searchbox input{
+  width:260px;max-width:40vw;padding:.6rem .75rem;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);
+  box-shadow: var(--shadow);
+}
+.btn{border:none;border-radius:12px;padding:.6rem .9rem;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn:hover{filter:brightness(1.03)}
+.btn:focus-visible, .tab:focus-visible, .copy:focus-visible, .searchbox input:focus-visible{
+  outline:none; box-shadow: 0 0 0 4px var(--ring);
+}
+
+.tabs{
+  display:flex;gap:.4rem;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:1px solid var(--border);position:sticky;top:68px;background:color-mix(in oklab, var(--bg) 92%, transparent);backdrop-filter: blur(8px);z-index:9
+}
+.tab{
+  background:var(--surface);border:1px solid var(--border);color:var(--text);
+  padding:.5rem .8rem;border-radius:12px;cursor:pointer;box-shadow:var(--shadow)
+}
+.tab.active{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+
+.wrap{max-width:1100px;margin:1rem auto;padding:0 1rem;display:grid;gap:1rem}
+.panel{display:none}
+.panel.active{display:block;animation:fade .18s ease-in}
+@keyframes fade{from{opacity:.6;transform:translateY(2px)} to{opacity:1;transform:none}}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1rem 1.1rem;box-shadow:var(--shadow)
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.list{display:grid;gap:.6rem}
+.bullets{margin:.25rem 0 0 1.1rem}
+.item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.8rem .9rem;box-shadow:var(--shadow)}
+.item h3{margin:.1rem 0 .5rem 0;font-size:1rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;color:var(--muted);font-size:.95rem}
+.copy{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:.35rem .6rem;border-radius:10px;cursor:pointer;box-shadow:var(--shadow)}
+.copy:active{transform:scale(.98)}
+.badge{display:inline-block;padding:.2rem .6rem;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:.8rem;background:var(--surface)}
+
+.announcement{border:1px solid color-mix(in oklab, var(--accent) 55%, var(--border));background:color-mix(in oklab, var(--accent) 8%, var(--surface));border-radius:14px;padding:.85rem;box-shadow:var(--shadow)}
+.announcement.hidden{display:none}
+
+.calendarWrap{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.calendarWrap iframe{width:100%;height:600px;border:0;background:var(--surface)}
+
+.faq .item summary{cursor:pointer}
+
+.foot{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:center;padding:1rem;border-top:1px solid var(--border);color:var(--muted)}
+.sep{opacity:.6}
